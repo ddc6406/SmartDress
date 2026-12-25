@@ -45,7 +45,9 @@ Moisture excitation (A0) is pulsed for ~5 ms per reading so the thread never sit
 /
 ├── firmware/          # PlatformIO / Arduino for Feather ESP32 V2
 ├── app/               # Static Web Bluetooth UI (Chrome)
+├── hardware/v2/       # Version 2 design: board, gauze, case (not built yet)
 ├── docs/
+│   ├── DressCheck-v2-write-up.pdf
 │   ├── schematics/    # PNG diagrams used in this README
 │   └── sensor-assumptions.md
 └── README.md
@@ -200,6 +202,21 @@ Serial commands (debug and bench builds), sent as single characters in the seria
 | `a` | Acknowledge the alert |
 
 Close the serial monitor before flashing; only one program can hold the port.
+
+---
+
+## Version 2 hardware (design only)
+
+![Version 2 module lifted off its dressing](docs/v2-module-and-dressing.png)
+
+A smaller, reusable module that snaps onto a disposable electrode gauze. It replaces the breadboard pod with one 35 × 35 mm board, reads pH with electrodes instead of a colour sensor, and runs on a swappable LIR2450 coin cell. It has no peeling sensor.
+
+**Version 2 has not been built or tested. Phantom use only, never on a person.** The battery and case design still needs a check by someone qualified, and the firmware in this repo is for version 1.
+
+- [Two-page write-up (PDF)](docs/DressCheck-v2-write-up.pdf)
+- [Board files and firmware rules](hardware/v2/README.md)
+- [Gauze: cut files and assembly](hardware/v2/gauze/README.md)
+- [Case: print files, build steps and safety checks](hardware/v2/case/README.md)
 
 ---
 
